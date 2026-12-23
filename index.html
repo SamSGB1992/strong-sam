@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Strong Sam</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-title" content="Strong Sam">
+<meta name="theme-color" content="#1fa351">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px 24px calc(28px + env(safe-area-inset-bottom));background:#0f6b33;color:#fff;font:600 18px/1.45 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;text-align:center}
+img{width:min(62vw,260px);height:auto;border-radius:23%;display:block;box-shadow:0 8px 0 #08421f}
+h1{margin:0;font-size:34px;line-height:1.1;font-weight:900}
+h1 span{color:#ffc929}
+p,ol{margin:0;max-width:30ch}
+ol{text-align:left;padding-left:1.3em;display:grid;gap:6px}
+a{display:block;width:100%;max-width:300px;padding:16px;border-radius:18px;background:#ffc929;color:#0e2a1c;font-weight:900;font-size:20px;text-decoration:none;box-shadow:0 5px 0 #b98500}
+a:focus-visible{outline:4px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<img src="icon-512.png" width="512" height="512" alt="Cartoon strongman flexing both arms">
+<h1>Strong <span>Sam</span></h1>
+<a id="open" href="https://claude.ai/artifact/MqWEtmArtHv72PcWNZMv4a">Open</a>
+<div id="add">
+<ol><li>Tap Share, then Add to Home Screen.</li><li>Turn off Open as Web App, if it shows.</li><li>Tap Add.</li></ol>
+</div>
+<script>
+/* First visit: stay here and mark the address, so the saved icon carries the mark.
+   Opened from the home screen icon: go straight on. */
+(function () {
+  var fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || /[?&]go=1/.test(location.search);
+  if (fromIcon) { document.getElementById("add").hidden = true; location.replace(document.getElementById("open").href); }
+  else { history.replaceState(null, "", location.pathname + "?go=1"); }
+})();
+</script>
+</body>
+</html>
